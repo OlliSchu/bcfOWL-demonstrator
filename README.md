@@ -96,6 +96,6 @@ The code in [`scripts/`](scripts/) and [`tests/`](tests/) is [MIT](LICENSE). The
 
 ## Cite as
 
-Schulz, O. (2026). _bcfOWL Demonstrator: Domhof 6 dataset and bcfOWL competency questions_ (Version 0.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+Schulz, O. (2026). _bcfOWL Demonstrator: Domhof 6 dataset and bcfOWL competency questions_ (Version 0.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24599979
 
 [`CITATION.cff`](CITATION.cff) contains the same metadata in a machine-readable format.
