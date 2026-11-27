@@ -1,0 +1,14 @@
+# CQ-BA5: To whom is Topic Y assigned, and with which due date?
+
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+PREFIX foaf:   <http://xmlns.com/foaf/0.1/>
+PREFIX ex:     <https://example.org/domhof/bcf#>
+
+SELECT ?assignee ?assigneeName ?dueDate
+WHERE {
+  VALUES ?topic { ex:topic-picture-1 }
+
+  ?topic bcfOWL:hasAssignedTo ?assignee ;
+         bcfOWL:hasDueDate ?dueDate .
+  OPTIONAL { ?assignee foaf:name ?assigneeName }
+}

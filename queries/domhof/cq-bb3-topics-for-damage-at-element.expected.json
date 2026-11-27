@@ -1,0 +1,10 @@
+[
+  {
+    "damage": "https://example.org/domhof/damage#moisture-damage-wall-eg-01",
+    "element": "https://example.org/domhof/damage#ground-floor-exterior-wall-01",
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-4",
+    "topic": "https://example.org/domhof/bcf#topic-picture-4",
+    "topicTitle": "Assess damp area on the ground floor@en",
+    "viewpoint": "https://example.org/domhof/bcf#viewpoint-picture-4"
+  }
+]

@@ -1,0 +1,24 @@
+@prefix bcfOWL: <https://w3id.org/bcfOWL#>.
+@prefix ex: <https://example.org/domhof/bcf#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+
+ex:comment-picture-1 a bcfOWL:Comment;
+    bcfOWL:hasCommentText "Please inspect the roof build-up above the photographed area and record moisture readings.";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-1;
+    bcfOWL:hasViewpoint ex:viewpoint-picture-1;
+    dcterms:created "2025-10-02T15:12:00+02:00"^^xsd:dateTime;
+    dcterms:creator ex:anna-keller;
+    dcterms:identifier "4b69cb57-48da-4bbb-ab11-80e2538b7318".
+
+ex:viewpoint-picture-1 a bcfOWL:Viewpoint;
+    bcfOWL:hasDefaultVisibility "true"^^xsd:boolean;
+    bcfOWL:hasPerspectiveCamera ex:capture-picture-1;
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasSnapshot ex:snapshot-picture-1;
+    bcfOWL:hasTopic ex:topic-picture-1;
+    bcfOWL:openingsVisible "true"^^xsd:boolean;
+    bcfOWL:spaceBoundariesVisible "false"^^xsd:boolean;
+    bcfOWL:spacesVisible "true"^^xsd:boolean;
+    dcterms:identifier "6d2ff78d-13d1-46e1-a2df-fd48ee38243a".

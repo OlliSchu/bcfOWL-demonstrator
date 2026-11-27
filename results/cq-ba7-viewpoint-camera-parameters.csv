@@ -1,0 +1,2 @@
+projection,observation,sensor,fieldOfView,viewToWorldScale,aspectRatio,snapshot
+perspective,ex:capture-picture-1,ex:survey-camera,106.8,,0.5625,ex:snapshot-picture-1

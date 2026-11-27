@@ -1,0 +1,11 @@
+[
+  {
+    "appearance": "https://example.org/scene#appearance_pointspace-picture-4_in_volumespace-0-eg",
+    "capture": "https://example.org/domhof/bcf#capture-picture-4",
+    "pose": "https://example.org/scene#pointspace-picture-4",
+    "referenceLabel": "0-EG",
+    "referenceSpace": "https://example.org/scene#volumespace-0-eg",
+    "representedBuildingResource": "https://example.org/scene#ref_storey_01_0_eg_0_eg",
+    "transformationMatrix": "[-0.977159,0.205029,-0.055882,0,-0.083403,-0.128145,0.988242,0,0.195457,0.970331,0.142318,0,2.637442,1.863751,0.293578,1]^^https://w3id.org/gom#columnMajorArray"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "capture": "https://example.org/domhof/bcf#capture-picture-2",
+    "damage": "https://example.org/domhof/damage#crack-gable-wall-dg-01",
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-2"
+  },
+  {
+    "capture": "https://example.org/domhof/bcf#capture-picture-4",
+    "damage": "https://example.org/domhof/damage#moisture-damage-wall-eg-01",
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-4"
+  },
+  {
+    "capture": "https://example.org/domhof/bcf#capture-picture-3",
+    "damage": "https://example.org/domhof/damage#window-seal-damage-og-01",
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-3"
+  }
+]

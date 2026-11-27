@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this dataset, cite it with the metadata in this file."
+type: dataset
+title: "bcfOWL Demonstrator: Domhof 6 Dataset and bcfOWL Competency Questions"
+abstract: >-
+  The repository runs the competency questions CQ-BA0 to CQ-BB6 of bcfOWL
+  1.0.0 on a Domhof 6 dataset in a local Oxigraph store. It also checks the
+  dataset against the bcf-shapes SHACL profile.
+authors:
+  - family-names: Schulz
+    given-names: Oliver
+    affiliation: "Design Computation, RWTH Aachen University"
+    orcid: "https://orcid.org/0000-0002-4722-4621"
+version: 0.1.0
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/OlliSchu/bcfOWL-demonstrator"
+keywords:
+  - bcfOWL
+  - BIM Collaboration Format
+  - BCF
+  - Linked Data
+  - SPARQL
+  - SHACL
+  - competency questions
+references:
+  - type: generic
+    title: "bcfOWL: BIM Collaboration Format Ontology"
+    version: 1.0.0
+    year: 2026
+    url: "https://w3id.org/bcfOWL"
+    license: CC-BY-4.0
+    authors:
+      - family-names: Schulz
+        given-names: Oliver
+      - family-names: Oraskari
+        given-names: Jyrki
+      - family-names: Beetz
+        given-names: Jakob
+    institution:
+      name: "Design Computation, RWTH Aachen University"
+  - type: generic
+    title: "bcf-shapes: SHACL shapes for bcfOWL"
+    url: "https://github.com/Design-Computation-RWTH/bcf-shapes"
+    license: CC-BY-4.0
+    authors:
+      - family-names: Schulz
+        given-names: Oliver

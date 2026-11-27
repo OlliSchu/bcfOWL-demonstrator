@@ -1,0 +1,565 @@
+# Domhof 6: bcfOWL dataset for the competency questions CQ-BA0 to CQ-BB6.
+#
+# The graph follows the scenario of the bcfOWL chapter. On 2 October 2025 the
+# inspector Anna Keller takes five pictures at Domhof 6, from the facade up to
+# the attic. In the afternoon she creates a BCF Topic for four of them and
+# assigns the Topics to Markus Weber. On 6 October he sets the crack Topic to
+# "In progress" and adds a comment with a view from the BIM viewer. The damaged
+# window seal on Picture 3 has no Topic.
+#
+# The times, the field of view, and the aspect ratio of Pictures 1 to 5 come
+# from the EXIF data of the original files. The pose of Picture 3, the model
+# view, and the IFC GUIDs are set by hand. Distributions name the original
+# files, but this repository does not include them.
+#
+# The graph contains four errors on purpose, marked "SHACL error 1" to "SHACL
+# error 4". The bcfOWL shapes report them. No competency question reads the
+# affected statements.
+
+@prefix bcfOWL: <https://w3id.org/bcfOWL#>.
+@prefix ex: <https://example.org/domhof/bcf#>.
+@prefix scene: <https://example.org/scene#>.
+@prefix damage: <https://example.org/domhof/damage#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix sosa: <http://www.w3.org/ns/sosa/>.
+@prefix bot: <https://w3id.org/bot#>.
+@prefix dot: <https://w3id.org/dot#>.
+@prefix spot: <https://w3id.org/spot#>.
+@prefix gom: <https://w3id.org/gom#>.
+
+# ---- Project and extension schemes ----
+
+ex:project-domhof-6 a bcfOWL:Project;
+    dcterms:identifier "3f21ef1a-91a5-4a33-9b65-e04713e86c71";
+    dcterms:title "Domhof-6 — photographic condition survey"@en;
+    bcfOWL:referenceSpace scene:assetspace-domhof-6;
+    bcfOWL:hasExtensionSchema ex:extension-schema-domhof-6.
+
+ex:extension-schema-domhof-6 a bcfOWL:ExtensionSchema;
+    bcfOWL:hasStatusScheme ex:status-scheme;
+    bcfOWL:hasTypeScheme ex:type-scheme;
+    bcfOWL:hasLabelScheme ex:label-scheme;
+    bcfOWL:hasPriorityScheme ex:priority-scheme;
+    bcfOWL:hasStageScheme ex:stage-scheme;
+    bcfOWL:hasUser ex:anna-keller, ex:markus-weber.
+
+ex:status-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 topic statuses"@en.
+
+ex:status-open a bcfOWL:TopicStatus;
+    skos:inScheme ex:status-scheme;
+    skos:prefLabel "Open"@en, "Offen"@de.
+
+ex:status-in-progress a bcfOWL:TopicStatus;
+    skos:inScheme ex:status-scheme;
+    skos:prefLabel "In progress"@en, "In Bearbeitung"@de.
+
+ex:status-closed a bcfOWL:TopicStatus;
+    skos:inScheme ex:status-scheme;
+    skos:prefLabel "Closed"@en, "Geschlossen"@de.
+
+ex:type-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 topic types"@en.
+
+ex:type-defect a bcfOWL:TopicType;
+    skos:inScheme ex:type-scheme;
+    skos:prefLabel "Defect"@en, "Mangel"@de.
+
+ex:type-inspection-request a bcfOWL:TopicType;
+    skos:inScheme ex:type-scheme;
+    skos:prefLabel "Inspection request"@en, "Pruefauftrag"@de.
+
+ex:priority-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 priorities"@en.
+
+ex:priority-high a bcfOWL:Priority;
+    skos:inScheme ex:priority-scheme;
+    skos:prefLabel "High"@en, "Hoch"@de.
+
+ex:priority-medium a bcfOWL:Priority;
+    skos:inScheme ex:priority-scheme;
+    skos:prefLabel "Medium"@en, "Mittel"@de.
+
+ex:priority-low a bcfOWL:Priority;
+    skos:inScheme ex:priority-scheme;
+    skos:prefLabel "Low"@en, "Niedrig"@de.
+
+ex:label-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 labels"@en.
+
+ex:label-building-envelope a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Building envelope"@en, "Gebaeudehuelle"@de.
+
+ex:label-crack a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Crack"@en, "Riss"@de.
+
+ex:label-moisture a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Moisture"@en, "Feuchtigkeit"@de.
+
+ex:label-photo-documentation a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Photo documentation"@en, "Fotodokumentation"@de.
+
+ex:label-roof a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Roof"@en, "Dach"@de.
+
+ex:stage-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 project stages"@en.
+
+ex:stage-existing-condition a bcfOWL:Stage;
+    skos:inScheme ex:stage-scheme;
+    skos:prefLabel "Existing-condition survey"@en, "Bestandsaufnahme"@de.
+
+ex:stage-remediation-planning a bcfOWL:Stage;
+    skos:inScheme ex:stage-scheme;
+    skos:prefLabel "Remediation planning"@en, "Sanierungsplanung"@de.
+
+# ---- Agents ----
+
+ex:anna-keller a prov:Person;
+    foaf:name "Anna Keller".
+
+ex:markus-weber a prov:Person;
+    foaf:name "Markus Weber".
+
+# ---- Site visit on 2 October 2025: captures, poses, and pictures ----
+#
+# A capture is a sosa:Observation. Its result is the picture, and a
+# spot:PointSpace that represents the capture is its pose. None of these
+# resources needs a BCF Topic.
+
+ex:survey-camera a sosa:Sensor;
+    rdfs:label "iPhone 13 Pro".
+
+# Picture 5: irregularity on the facade.
+
+ex:capture-picture-5 a sosa:Observation;
+    sosa:madeBySensor ex:survey-camera;
+    sosa:resultTime "2025-10-02T11:58:26+02:00"^^xsd:dateTime;
+    sosa:hasResult ex:snapshot-picture-5;
+    bcfOWL:hasFieldOfView "52.8"^^xsd:double.
+
+# SHACL error 3: the capture of Picture 5 has no aspect ratio. As a picture,
+# the capture is complete. It violates the shapes only because Viewpoint 5
+# uses it as a perspective camera, and BCF needs the aspect ratio.
+
+ex:snapshot-picture-5 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-5";
+    dcat:distribution ex:distribution-picture-5.
+
+ex:distribution-picture-5 a dcat:Distribution;
+    dcat:downloadURL <https://example.org/domhof/files/picture-5.jpg>;
+    dcat:mediaType "image/jpeg".
+
+scene:pointspace-picture-5 a spot:PointSpace;
+    rdfs:label "Picture-5";
+    spot:represents ex:capture-picture-5;
+    spot:hasAppearance scene:appearance_pointspace-picture-5_in_assetspace-domhof-6.
+
+scene:appearance_pointspace-picture-5_in_assetspace-domhof-6 a spot:AssetAppearance;
+    spot:appearsIn scene:assetspace-domhof-6;
+    gom:hasTransformationMatrix "[0.999836,-0.006953,-0.016688,0,0.015264,-0.169911,0.985341,0,-0.009686,-0.985435,-0.169777,0,2.637442,-8.89202,-3.156943,1]"^^gom:columnMajorArray.
+
+# Picture 4: damp spot on the external wall of the ground floor.
+
+ex:capture-picture-4 a sosa:Observation;
+    sosa:madeBySensor ex:survey-camera;
+    sosa:resultTime "2025-10-02T12:02:41+02:00"^^xsd:dateTime;
+    sosa:hasFeatureOfInterest damage:moisture-damage-wall-eg-01;
+    sosa:hasResult ex:snapshot-picture-4;
+    bcfOWL:hasFieldOfView "99.4"^^xsd:double;
+    bcfOWL:hasAspectRatio "0.5625"^^xsd:double.
+
+ex:snapshot-picture-4 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-4";
+    foaf:depicts damage:moisture-damage-wall-eg-01, damage:ground-floor-exterior-wall-01;
+    dcat:distribution ex:distribution-picture-4.
+
+ex:distribution-picture-4 a dcat:Distribution;
+    dcat:downloadURL <https://example.org/domhof/files/picture-4.jpg>;
+    dcat:mediaType "image/jpeg".
+
+scene:pointspace-picture-4 a spot:PointSpace;
+    rdfs:label "Picture-4";
+    spot:represents ex:capture-picture-4;
+    spot:hasAppearance scene:appearance_pointspace-picture-4_in_volumespace-0-eg.
+
+scene:appearance_pointspace-picture-4_in_volumespace-0-eg a spot:EntityAppearance;
+    spot:appearsIn scene:volumespace-0-eg;
+    gom:hasTransformationMatrix "[-0.977159,0.205029,-0.055882,0,-0.083403,-0.128145,0.988242,0,0.195457,0.970331,0.142318,0,2.637442,1.863751,0.293578,1]"^^gom:columnMajorArray.
+
+# Picture 3: damaged window seal on the first floor. No Topic refers to it.
+
+ex:capture-picture-3 a sosa:Observation;
+    sosa:madeBySensor ex:survey-camera;
+    sosa:resultTime "2025-10-02T12:07:28+02:00"^^xsd:dateTime;
+    sosa:hasFeatureOfInterest damage:window-seal-damage-og-01;
+    sosa:hasResult ex:snapshot-picture-3;
+    bcfOWL:hasFieldOfView "106.8"^^xsd:double;
+    bcfOWL:hasAspectRatio "0.5625"^^xsd:double.
+
+ex:snapshot-picture-3 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-3";
+    foaf:depicts damage:window-seal-damage-og-01, damage:first-floor-window-01;
+    dcat:distribution ex:distribution-picture-3.
+
+ex:distribution-picture-3 a dcat:Distribution;
+    dcat:downloadURL <https://example.org/domhof/files/picture-3.jpg>;
+    dcat:mediaType "image/jpeg".
+
+scene:pointspace-picture-3 a spot:PointSpace;
+    rdfs:label "Picture-3";
+    spot:represents ex:capture-picture-3;
+    spot:hasAppearance scene:appearance_pointspace-picture-3_in_volumespace-1-og.
+
+scene:appearance_pointspace-picture-3_in_volumespace-1-og a spot:EntityAppearance;
+    spot:appearsIn scene:volumespace-1-og;
+    gom:hasTransformationMatrix "[1,0,0,0,0,0,1,0,0,-1,0,0,-4.2,1.9,0.1,1]"^^gom:columnMajorArray.
+
+# Picture 2: crack at the top floor.
+
+ex:capture-picture-2 a sosa:Observation;
+    sosa:madeBySensor ex:survey-camera;
+    sosa:resultTime "2025-10-02T12:08:54+02:00"^^xsd:dateTime;
+    sosa:hasFeatureOfInterest damage:crack-gable-wall-dg-01;
+    sosa:hasResult ex:snapshot-picture-2;
+    bcfOWL:hasFieldOfView "106.8"^^xsd:double;
+    bcfOWL:hasAspectRatio "0.5625"^^xsd:double.
+
+ex:snapshot-picture-2 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-2";
+    foaf:depicts damage:crack-gable-wall-dg-01, damage:attic-gable-wall-01;
+    dcat:distribution ex:distribution-picture-2.
+
+ex:distribution-picture-2 a dcat:Distribution;
+    dcat:downloadURL <https://example.org/domhof/files/picture-2.jpg>;
+    dcat:mediaType "image/jpeg".
+
+scene:pointspace-picture-2 a spot:PointSpace;
+    rdfs:label "Picture-2";
+    spot:represents ex:capture-picture-2;
+    spot:hasAppearance scene:appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2.
+
+scene:appearance_pointspace-picture-2_in_horizontalareaspace-gc-030-dachgeschoss_2 a spot:EntityAppearance;
+    spot:appearsIn scene:horizontalareaspace-gc-030-dachgeschoss_2;
+    gom:hasTransformationMatrix "[-0.540834,156.564499,7.391243,0,-19.324066,-7.401502,155.367828,0,155.543076,-0.375148,19.327993,0,-105.478279,251.900055,57.844753,1]"^^gom:columnMajorArray.
+
+# Picture 1: damp patches in the attic, below the roof.
+
+ex:capture-picture-1 a sosa:Observation;
+    sosa:madeBySensor ex:survey-camera;
+    sosa:resultTime "2025-10-02T12:09:06+02:00"^^xsd:dateTime;
+    sosa:hasResult ex:snapshot-picture-1;
+    bcfOWL:hasFieldOfView "106.8"^^xsd:double;
+    bcfOWL:hasAspectRatio "0.5625"^^xsd:double.
+
+ex:snapshot-picture-1 a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Picture-1";
+    dcat:distribution ex:distribution-picture-1.
+
+ex:distribution-picture-1 a dcat:Distribution;
+    dcat:downloadURL <https://example.org/domhof/files/picture-1.jpg>;
+    dcat:mediaType "image/jpeg".
+
+scene:pointspace-picture-1 a spot:PointSpace;
+    rdfs:label "Picture-1";
+    spot:represents ex:capture-picture-1;
+    spot:hasAppearance scene:appearance_pointspace-picture-1_in_volumespace-2-dg.
+
+scene:appearance_pointspace-picture-1_in_volumespace-2-dg a spot:EntityAppearance;
+    spot:appearsIn scene:volumespace-2-dg;
+    gom:hasTransformationMatrix "[0,0.998882,0.047282,0,-0.050619,-0.047222,0.997601,0,0.998718,-0.002393,0.050562,0,2.912902,0.604733,-0.698975,1]"^^gom:columnMajorArray.
+
+# ---- Topics created on 2 October 2025 ----
+
+ex:topic-picture-1 a bcfOWL:Topic;
+    dcterms:identifier "fe1652c8-f2cc-429d-8512-8e22cbaacbb2";
+    dcterms:title "Check moisture staining in the attic"@en;
+    dcterms:description "Picture-1 indicates possible moisture staining in the attic. Verify the source, extent and required remediation on site."@en;
+    dcterms:creator ex:anna-keller;
+    dcterms:created "2025-10-02T15:10:00+02:00"^^xsd:dateTime;
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasIndex 1;
+    bcfOWL:hasTopicStatus ex:status-open, ex:status-in-progress;
+    bcfOWL:hasTopicType ex:type-defect;
+    bcfOWL:hasPriority ex:priority-high;
+    bcfOWL:hasLabels ex:label-moisture, ex:label-roof, ex:label-photo-documentation;
+    bcfOWL:hasStage ex:stage-existing-condition;
+    bcfOWL:hasAssignedTo ex:markus-weber;
+    bcfOWL:hasDueDate "2025-10-17T17:00:00+02:00"^^xsd:dateTime.
+
+# SHACL error 1: a client added the status "In progress" to Topic 1, but it did
+# not remove "Open" and recorded no provenance. OWL accepts both statuses.
+# The shapes allow one status.
+
+ex:topic-picture-2 a bcfOWL:Topic;
+    dcterms:identifier "f27817f3-1e11-42c8-a941-53c96ee78074";
+    dcterms:title "Verify crack shown in the roof-level picture"@en;
+    dcterms:description "Picture-2 is positioned relative to the roof-level plan and documents a crack in the gable wall. Confirm whether the crack is active and measure its width."@en;
+    dcterms:creator ex:anna-keller;
+    dcterms:created "2025-10-02T15:20:00+02:00"^^xsd:dateTime;
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasIndex 2;
+    bcfOWL:hasTopicStatus ex:status-in-progress;
+    bcfOWL:hasTopicType ex:type-inspection-request;
+    bcfOWL:hasPriority ex:priority-medium;
+    bcfOWL:hasLabels ex:label-crack, ex:label-roof, ex:label-photo-documentation;
+    bcfOWL:hasStage ex:stage-existing-condition;
+    bcfOWL:hasAssignedTo ex:markus-weber;
+    bcfOWL:hasDueDate "2025-10-24T17:00:00+02:00"^^xsd:dateTime.
+
+ex:topic-picture-4 a bcfOWL:Topic;
+    dcterms:identifier "1326a1c7-9ea7-44f0-b1e0-807012e243df";
+    dcterms:title "Assess damp area on the ground floor"@en;
+    dcterms:description "Picture-4 documents a damp area on the external wall of the ground floor. Determine whether the condition is superficial or caused by ongoing water ingress."@en;
+    dcterms:creator ex:anna-keller;
+    dcterms:created "2025-10-02T15:30:00+02:00"^^xsd:dateTime;
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasIndex 3;
+    bcfOWL:hasTopicStatus ex:status-new;
+    bcfOWL:hasTopicType ex:type-defect;
+    bcfOWL:hasPriority ex:priority-high;
+    bcfOWL:hasLabels ex:label-moisture, ex:label-photo-documentation;
+    bcfOWL:hasStage ex:stage-remediation-planning;
+    bcfOWL:hasAssignedTo ex:markus-weber;
+    bcfOWL:hasDueDate "2025-10-16T17:00:00+02:00"^^xsd:dateTime.
+
+# SHACL error 2: the app that created Topic 4 used its own default status
+# "New". The value is a bcfOWL:TopicStatus, but it is not in the status scheme
+# of the project.
+ex:status-new a bcfOWL:TopicStatus;
+    skos:prefLabel "New"@en.
+
+ex:topic-picture-5 a bcfOWL:Topic;
+    dcterms:identifier "7c7df905-b178-4d65-a724-86a6f3ec5714";
+    dcterms:title "Inspect exterior-envelope irregularity"@en;
+    dcterms:description "Picture-5 is positioned directly in the Domhof-6 asset frame and documents a possible irregularity on the facade. Confirm the affected construction and repair scope."@en;
+    dcterms:creator ex:anna-keller;
+    dcterms:created "2025-10-02T15:40:00+02:00"^^xsd:dateTime;
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasIndex 4;
+    bcfOWL:hasTopicStatus ex:status-open;
+    bcfOWL:hasTopicType ex:type-inspection-request;
+    bcfOWL:hasPriority ex:priority-low;
+    bcfOWL:hasLabels ex:label-building-envelope, ex:label-photo-documentation;
+    bcfOWL:hasStage ex:stage-existing-condition;
+    bcfOWL:hasAssignedTo ex:markus-weber;
+    bcfOWL:hasDueDate "2025-10-31"^^xsd:date.
+
+# SHACL error 4: the due date of Topic 5 is an xsd:date. BCF needs an
+# xsd:dateTime.
+
+ex:comment-picture-1 a bcfOWL:Comment;
+    dcterms:identifier "4b69cb57-48da-4bbb-ab11-80e2538b7318";
+    dcterms:creator ex:anna-keller;
+    dcterms:created "2025-10-02T15:12:00+02:00"^^xsd:dateTime;
+    bcfOWL:hasCommentText "Please inspect the roof build-up above the photographed area and record moisture readings.";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-1;
+    bcfOWL:hasViewpoint ex:viewpoint-picture-1.
+
+# ---- Viewpoints of the Topics ----
+#
+# Each Viewpoint refers to the capture of its picture. It adds only the visual
+# state. Viewpoint 4 selects the external wall of the ground floor.
+
+ex:viewpoint-picture-1 a bcfOWL:Viewpoint;
+    dcterms:identifier "6d2ff78d-13d1-46e1-a2df-fd48ee38243a";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-1;
+    bcfOWL:hasPerspectiveCamera ex:capture-picture-1;
+    bcfOWL:hasSnapshot ex:snapshot-picture-1;
+    bcfOWL:hasDefaultVisibility true;
+    bcfOWL:spacesVisible true;
+    bcfOWL:spaceBoundariesVisible false;
+    bcfOWL:openingsVisible true.
+
+ex:viewpoint-picture-2 a bcfOWL:Viewpoint;
+    dcterms:identifier "af566327-34df-49ca-ab84-7396ced43d4e";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-2;
+    bcfOWL:hasPerspectiveCamera ex:capture-picture-2;
+    bcfOWL:hasSnapshot ex:snapshot-picture-2;
+    bcfOWL:hasDefaultVisibility true;
+    bcfOWL:spacesVisible true;
+    bcfOWL:spaceBoundariesVisible false;
+    bcfOWL:openingsVisible true.
+
+ex:viewpoint-picture-4 a bcfOWL:Viewpoint;
+    dcterms:identifier "ac1c4c3d-d83b-4d8a-a85d-1461fc9773ba";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-4;
+    bcfOWL:hasPerspectiveCamera ex:capture-picture-4;
+    bcfOWL:hasSnapshot ex:snapshot-picture-4;
+    bcfOWL:hasDefaultVisibility true;
+    bcfOWL:spacesVisible true;
+    bcfOWL:spaceBoundariesVisible false;
+    bcfOWL:openingsVisible true;
+    bcfOWL:hasSelectedComponent ex:component-wall-eg-01.
+
+ex:viewpoint-picture-5 a bcfOWL:Viewpoint;
+    dcterms:identifier "f377c763-f057-4484-ad7f-43fbf65d1b2b";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-5;
+    bcfOWL:hasPerspectiveCamera ex:capture-picture-5;
+    bcfOWL:hasSnapshot ex:snapshot-picture-5;
+    bcfOWL:hasDefaultVisibility true;
+    bcfOWL:spacesVisible true;
+    bcfOWL:spaceBoundariesVisible false;
+    bcfOWL:openingsVisible true.
+
+ex:component-wall-eg-01 a bcfOWL:Component;
+    bcfOWL:hasElement damage:ground-floor-exterior-wall-01;
+    bcfOWL:hasIfcGuid "1ZwJH$85D3YQG5AK5ER1Wc".
+
+# ---- Follow-up on 6 October 2025 ----
+#
+# Markus Weber sets the crack Topic to "In progress". He adds a comment with a
+# view from the BIM viewer. The model view is a capture of a software sensor,
+# made after the Topic was created. It selects the gable wall of the attic.
+
+ex:comment-crack-model-view a bcfOWL:Comment;
+    dcterms:identifier "08bb8fa8-488c-4c0f-968e-b893d7d56ec2";
+    dcterms:creator ex:markus-weber;
+    dcterms:created "2025-10-06T09:35:00+02:00"^^xsd:dateTime;
+    bcfOWL:hasCommentText "The crack is in the gable wall of the attic, see the selected wall. I will measure its width on site.";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-2;
+    bcfOWL:hasViewpoint ex:viewpoint-crack-model-view.
+
+ex:viewpoint-crack-model-view a bcfOWL:Viewpoint;
+    dcterms:identifier "a6cd82f8-f81d-46e9-977f-019d63742151";
+    bcfOWL:hasProject ex:project-domhof-6;
+    bcfOWL:hasTopic ex:topic-picture-2;
+    bcfOWL:hasPerspectiveCamera ex:capture-crack-model-view;
+    bcfOWL:hasSnapshot ex:snapshot-crack-model-view;
+    bcfOWL:hasDefaultVisibility true;
+    bcfOWL:spacesVisible false;
+    bcfOWL:spaceBoundariesVisible false;
+    bcfOWL:openingsVisible true;
+    bcfOWL:hasSelectedComponent ex:component-gable-wall-dg-01.
+
+ex:component-gable-wall-dg-01 a bcfOWL:Component;
+    bcfOWL:hasElement damage:attic-gable-wall-01;
+    bcfOWL:hasIfcGuid "2c8Kq1Yr97HO7dXz3vQm0F".
+
+ex:bim-viewer a sosa:Sensor;
+    rdfs:label "BIM viewer".
+
+ex:capture-crack-model-view a sosa:Observation;
+    sosa:madeBySensor ex:bim-viewer;
+    sosa:resultTime "2025-10-06T09:33:00+02:00"^^xsd:dateTime;
+    sosa:hasResult ex:snapshot-crack-model-view;
+    bcfOWL:hasFieldOfView "60"^^xsd:double;
+    bcfOWL:hasAspectRatio "1.7777777778"^^xsd:double.
+
+ex:snapshot-crack-model-view a dcat:Dataset, sosa:Result, foaf:Image;
+    dcterms:title "Model view of the attic gable wall";
+    foaf:depicts damage:attic-gable-wall-01;
+    dcat:distribution ex:distribution-crack-model-view.
+
+ex:distribution-crack-model-view a dcat:Distribution;
+    dcat:downloadURL <https://example.org/domhof/files/crack-model-view.png>;
+    dcat:mediaType "image/png".
+
+scene:pointspace-crack-model-view a spot:PointSpace;
+    rdfs:label "Model view of the attic gable wall";
+    spot:represents ex:capture-crack-model-view;
+    spot:hasAppearance scene:appearance_pointspace-crack-model-view_in_assetspace-domhof-6.
+
+scene:appearance_pointspace-crack-model-view_in_assetspace-domhof-6 a spot:AssetAppearance;
+    spot:appearsIn scene:assetspace-domhof-6;
+    gom:hasTransformationMatrix "[0,-1,0,0,0,0,1,0,-1,0,0,0,4,0,3.2,1]"^^gom:columnMajorArray.
+
+# ---- Status history (RDF 1.2 reifiers, asserted-current variant) ----
+#
+# The current status of each Topic is asserted. The creation of a Topic
+# generates its first status. A status change generates the new status and
+# invalidates the old one.
+
+ex:status-assertion-picture-1-open a prov:Entity;
+    rdf:reifies <<(ex:topic-picture-1 bcfOWL:hasTopicStatus ex:status-open)>>;
+    prov:wasGeneratedBy ex:creation-topic-picture-1.
+
+ex:status-assertion-picture-2-open a prov:Entity;
+    rdf:reifies <<(ex:topic-picture-2 bcfOWL:hasTopicStatus ex:status-open)>>;
+    prov:wasGeneratedBy ex:creation-topic-picture-2;
+    prov:wasInvalidatedBy ex:status-change-picture-2-in-progress.
+
+ex:status-assertion-picture-2-in-progress a prov:Entity;
+    rdf:reifies <<(ex:topic-picture-2 bcfOWL:hasTopicStatus ex:status-in-progress)>>;
+    prov:wasGeneratedBy ex:status-change-picture-2-in-progress.
+
+ex:status-assertion-picture-4-new a prov:Entity;
+    rdf:reifies <<(ex:topic-picture-4 bcfOWL:hasTopicStatus ex:status-new)>>;
+    prov:wasGeneratedBy ex:creation-topic-picture-4.
+
+ex:status-assertion-picture-5-open a prov:Entity;
+    rdf:reifies <<(ex:topic-picture-5 bcfOWL:hasTopicStatus ex:status-open)>>;
+    prov:wasGeneratedBy ex:creation-topic-picture-5.
+
+ex:creation-topic-picture-1 a prov:Activity;
+    prov:wasAssociatedWith ex:anna-keller;
+    prov:endedAtTime "2025-10-02T15:10:00+02:00"^^xsd:dateTime.
+
+ex:creation-topic-picture-2 a prov:Activity;
+    prov:wasAssociatedWith ex:anna-keller;
+    prov:endedAtTime "2025-10-02T15:20:00+02:00"^^xsd:dateTime.
+
+ex:creation-topic-picture-4 a prov:Activity;
+    prov:wasAssociatedWith ex:anna-keller;
+    prov:endedAtTime "2025-10-02T15:30:00+02:00"^^xsd:dateTime.
+
+ex:creation-topic-picture-5 a prov:Activity;
+    prov:wasAssociatedWith ex:anna-keller;
+    prov:endedAtTime "2025-10-02T15:40:00+02:00"^^xsd:dateTime.
+
+ex:status-change-picture-2-in-progress a prov:Activity;
+    prov:wasAssociatedWith ex:markus-weber;
+    prov:endedAtTime "2025-10-06T09:30:00+02:00"^^xsd:dateTime.
+
+# ---- Spaces ----
+#
+# Only the spaces that a query or a shape needs. The poses also refer to
+# storeys and plans that are not in this dataset.
+
+scene:assetspace-domhof-6 a spot:AssetSpace;
+    rdfs:label "Domhof-6".
+
+scene:volumespace-0-eg a spot:VolumeSpace;
+    rdfs:label "0-EG";
+    spot:represents scene:ref_storey_01_0_eg_0_eg.
+
+# ---- Damages and building elements ----
+
+damage:moisture-damage-wall-eg-01 a dot:Damage;
+    rdfs:label "Moisture damage at the ground-floor exterior wall"@en;
+    dot:hasDamageElement damage:ground-floor-exterior-wall-01.
+
+damage:crack-gable-wall-dg-01 a dot:Damage;
+    rdfs:label "Crack in the attic gable wall"@en;
+    dot:hasDamageElement damage:attic-gable-wall-01.
+
+damage:window-seal-damage-og-01 a dot:Damage;
+    rdfs:label "Damaged window seal at the first-floor window"@en;
+    dot:hasDamageElement damage:first-floor-window-01.
+
+damage:ground-floor-exterior-wall-01 a bot:Element;
+    rdfs:label "Ground-floor exterior wall"@en.
+
+damage:attic-gable-wall-01 a bot:Element;
+    rdfs:label "Attic gable wall"@en.
+
+damage:first-floor-window-01 a bot:Element;
+    rdfs:label "First-floor window"@en.

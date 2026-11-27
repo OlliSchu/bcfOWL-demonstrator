@@ -1,0 +1,43 @@
+# CQ-BB6: Which documented damages have been photographed but do not yet have an associated Topic?
+#
+# The positive graph pattern uses no bcfOWL terms. Only the negation uses
+# bcfOWL terms: no Viewpoint of a Topic refers to a capture or a picture of
+# the damage. On a graph without bcfOWL statements, the query returns all
+# photographed damages.
+
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+PREFIX dot:     <https://w3id.org/dot#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+
+SELECT DISTINCT ?damage ?damageLabel ?capture ?picture
+WHERE {
+  ?damage a dot:Damage .
+
+  ?capture a sosa:Observation ;
+           sosa:hasResult ?picture .
+
+  { ?capture sosa:hasFeatureOfInterest ?damage }
+  UNION
+  { ?picture foaf:depicts ?damage }
+
+  OPTIONAL { ?damage rdfs:label ?damageLabel }
+
+  FILTER NOT EXISTS {
+    ?viewpoint a bcfOWL:Viewpoint ;
+               bcfOWL:hasTopic ?topic .
+
+    {
+      ?viewpoint bcfOWL:hasPerspectiveCamera|bcfOWL:hasOrthogonalCamera
+                 ?documentingCapture .
+      ?documentingCapture sosa:hasFeatureOfInterest ?damage .
+    }
+    UNION
+    {
+      ?viewpoint bcfOWL:hasSnapshot ?documentingPicture .
+      ?documentingPicture foaf:depicts ?damage .
+    }
+  }
+}
+ORDER BY ?damage

@@ -1,0 +1,16 @@
+# CQ-BA1: Which Topics belong to Project X?
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX ex:      <https://example.org/domhof/bcf#>
+
+SELECT ?topic ?identifier ?title
+WHERE {
+  VALUES ?project { ex:project-domhof-6 }
+
+  ?topic a bcfOWL:Topic ;
+         bcfOWL:hasProject ?project ;
+         dcterms:identifier ?identifier ;
+         dcterms:title ?title .
+}
+ORDER BY ?topic

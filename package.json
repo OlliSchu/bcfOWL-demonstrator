@@ -1,0 +1,29 @@
+{
+  "name": "bcfowl-demonstrator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "bcfOWL competency questions CQ-BA0 to CQ-BB6 on a Domhof 6 dataset, with the SHACL conformance check.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "query": "node scripts/query.mjs",
+    "shacl": "node scripts/shacl.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "test:cq": "node --test tests/cq.test.mjs",
+    "validate": "npm run format:check && npm test"
+  },
+  "dependencies": {
+    "@rdfjs/data-model": "^2.1.2",
+    "@rdfjs/dataset": "^2.0.3",
+    "oxigraph": "^0.5.9",
+    "shacl-engine": "^1.1.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6"
+  }
+}

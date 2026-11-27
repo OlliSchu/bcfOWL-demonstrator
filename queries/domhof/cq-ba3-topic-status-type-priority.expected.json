@@ -1,0 +1,10 @@
+[
+  {
+    "priority": "https://example.org/domhof/bcf#priority-medium",
+    "priorityLabel": "Medium@en",
+    "status": "https://example.org/domhof/bcf#status-in-progress",
+    "statusLabel": "In progress@en",
+    "type": "https://example.org/domhof/bcf#type-inspection-request",
+    "typeLabel": "Inspection request@en"
+  }
+]

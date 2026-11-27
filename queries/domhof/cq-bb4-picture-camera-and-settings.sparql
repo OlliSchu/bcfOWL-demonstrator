@@ -1,0 +1,25 @@
+# CQ-BB4: Which camera and which settings were used to capture picture F?
+#
+# The camera is the sosa:Sensor of the capture. The settings are the bcfOWL
+# projection parameters on the capture.
+
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+PREFIX sosa:   <http://www.w3.org/ns/sosa/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ex:     <https://example.org/domhof/bcf#>
+
+SELECT ?capture ?camera ?cameraLabel ?resultTime ?fieldOfView
+       ?viewToWorldScale ?aspectRatio
+WHERE {
+  VALUES ?picture { ex:snapshot-picture-1 }
+
+  ?capture a sosa:Observation ;
+           sosa:hasResult ?picture ;
+           sosa:madeBySensor ?camera .
+
+  OPTIONAL { ?camera rdfs:label ?cameraLabel }
+  OPTIONAL { ?capture sosa:resultTime ?resultTime }
+  OPTIONAL { ?capture bcfOWL:hasFieldOfView ?fieldOfView }
+  OPTIONAL { ?capture bcfOWL:hasViewToWorldScale ?viewToWorldScale }
+  OPTIONAL { ?capture bcfOWL:hasAspectRatio ?aspectRatio }
+}

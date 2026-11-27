@@ -1,0 +1,24 @@
+# CQ-BA6: Which Topics reference the building element with GUID Z in their selection?
+#
+# The GUID identifies the external wall of the ground floor. Remove the VALUES
+# clause to get all pairs of Topic and GUID.
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?ifcGuid ?topic ?topicTitle ?viewpoint ?component ?element
+WHERE {
+  VALUES ?ifcGuid { "1ZwJH$85D3YQG5AK5ER1Wc" }
+
+  ?viewpoint a bcfOWL:Viewpoint ;
+             bcfOWL:hasTopic ?topic ;
+             bcfOWL:hasSelectedComponent ?component .
+
+  ?component a bcfOWL:Component ;
+             bcfOWL:hasIfcGuid ?ifcGuid .
+
+  OPTIONAL { ?component bcfOWL:hasElement ?element }
+
+  ?topic dcterms:title ?topicTitle .
+}
+ORDER BY ?ifcGuid ?topic

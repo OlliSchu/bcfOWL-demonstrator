@@ -1,0 +1,2 @@
+status,statusLabel,type,typeLabel,priority,priorityLabel
+ex:status-in-progress,In progress,ex:type-inspection-request,Inspection request,ex:priority-medium,Medium

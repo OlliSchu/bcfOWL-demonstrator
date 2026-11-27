@@ -1,0 +1,2 @@
+capture,pose,appearance,referenceSpace,referenceLabel,representedBuildingResource,transformationMatrix
+ex:capture-picture-4,scene:pointspace-picture-4,scene:appearance_pointspace-picture-4_in_volumespace-0-eg,scene:volumespace-0-eg,0-EG,scene:ref_storey_01_0_eg_0_eg,"[-0.977159,0.205029,-0.055882,0,-0.083403,-0.128145,0.988242,0,0.195457,0.970331,0.142318,0,2.637442,1.863751,0.293578,1]"

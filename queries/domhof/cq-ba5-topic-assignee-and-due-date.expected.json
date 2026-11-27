@@ -1,0 +1,7 @@
+[
+  {
+    "assignee": "https://example.org/domhof/bcf#markus-weber",
+    "assigneeName": "Markus Weber",
+    "dueDate": "2025-10-17T17:00:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime"
+  }
+]

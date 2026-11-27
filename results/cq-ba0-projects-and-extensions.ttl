@@ -1,0 +1,118 @@
+@prefix bcfOWL: <https://w3id.org/bcfOWL#>.
+@prefix ex: <https://example.org/domhof/bcf#>.
+@prefix scene: <https://example.org/scene#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+
+ex:anna-keller a prov:Person;
+    foaf:name "Anna Keller".
+
+ex:extension-schema-domhof-6 a bcfOWL:ExtensionSchema;
+    bcfOWL:hasLabelScheme ex:label-scheme;
+    bcfOWL:hasPriorityScheme ex:priority-scheme;
+    bcfOWL:hasStageScheme ex:stage-scheme;
+    bcfOWL:hasStatusScheme ex:status-scheme;
+    bcfOWL:hasTypeScheme ex:type-scheme;
+    bcfOWL:hasUser ex:anna-keller;
+    bcfOWL:hasUser ex:markus-weber.
+
+ex:label-building-envelope a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Building envelope"@en;
+    skos:prefLabel "Gebaeudehuelle"@de.
+
+ex:label-crack a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Crack"@en;
+    skos:prefLabel "Riss"@de.
+
+ex:label-moisture a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Feuchtigkeit"@de;
+    skos:prefLabel "Moisture"@en.
+
+ex:label-photo-documentation a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Fotodokumentation"@de;
+    skos:prefLabel "Photo documentation"@en.
+
+ex:label-roof a bcfOWL:Label;
+    skos:inScheme ex:label-scheme;
+    skos:prefLabel "Dach"@de;
+    skos:prefLabel "Roof"@en.
+
+ex:label-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 labels"@en.
+
+ex:markus-weber a prov:Person;
+    foaf:name "Markus Weber".
+
+ex:priority-high a bcfOWL:Priority;
+    skos:inScheme ex:priority-scheme;
+    skos:prefLabel "High"@en;
+    skos:prefLabel "Hoch"@de.
+
+ex:priority-low a bcfOWL:Priority;
+    skos:inScheme ex:priority-scheme;
+    skos:prefLabel "Low"@en;
+    skos:prefLabel "Niedrig"@de.
+
+ex:priority-medium a bcfOWL:Priority;
+    skos:inScheme ex:priority-scheme;
+    skos:prefLabel "Medium"@en;
+    skos:prefLabel "Mittel"@de.
+
+ex:priority-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 priorities"@en.
+
+ex:project-domhof-6 a bcfOWL:Project;
+    bcfOWL:hasExtensionSchema ex:extension-schema-domhof-6;
+    bcfOWL:referenceSpace scene:assetspace-domhof-6;
+    dcterms:identifier "3f21ef1a-91a5-4a33-9b65-e04713e86c71";
+    dcterms:title "Domhof-6 — photographic condition survey"@en.
+
+ex:stage-existing-condition a bcfOWL:Stage;
+    skos:inScheme ex:stage-scheme;
+    skos:prefLabel "Bestandsaufnahme"@de;
+    skos:prefLabel "Existing-condition survey"@en.
+
+ex:stage-remediation-planning a bcfOWL:Stage;
+    skos:inScheme ex:stage-scheme;
+    skos:prefLabel "Remediation planning"@en;
+    skos:prefLabel "Sanierungsplanung"@de.
+
+ex:stage-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 project stages"@en.
+
+ex:status-closed a bcfOWL:TopicStatus;
+    skos:inScheme ex:status-scheme;
+    skos:prefLabel "Closed"@en;
+    skos:prefLabel "Geschlossen"@de.
+
+ex:status-in-progress a bcfOWL:TopicStatus;
+    skos:inScheme ex:status-scheme;
+    skos:prefLabel "In Bearbeitung"@de;
+    skos:prefLabel "In progress"@en.
+
+ex:status-open a bcfOWL:TopicStatus;
+    skos:inScheme ex:status-scheme;
+    skos:prefLabel "Offen"@de;
+    skos:prefLabel "Open"@en.
+
+ex:status-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 topic statuses"@en.
+
+ex:type-defect a bcfOWL:TopicType;
+    skos:inScheme ex:type-scheme;
+    skos:prefLabel "Defect"@en;
+    skos:prefLabel "Mangel"@de.
+
+ex:type-inspection-request a bcfOWL:TopicType;
+    skos:inScheme ex:type-scheme;
+    skos:prefLabel "Inspection request"@en;
+    skos:prefLabel "Pruefauftrag"@de.
+
+ex:type-scheme a skos:ConceptScheme;
+    skos:prefLabel "Domhof-6 topic types"@en.

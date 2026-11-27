@@ -1,0 +1,38 @@
+{
+  "title": "bcfOWL Demonstrator: Domhof 6 Dataset and bcfOWL Competency Questions",
+  "upload_type": "dataset",
+  "version": "0.1.0",
+  "description": "The repository runs the competency questions CQ-BA0 to CQ-BB6 of bcfOWL 1.0.0 on a Domhof 6 dataset in a local Oxigraph store. It also checks the dataset against the bcf-shapes SHACL profile.",
+  "notes": "The code in scripts/ and tests/ is licensed under the MIT license. The copies in semantic/ keep the CC BY 4.0 license of their source repositories. Oliver Schulz developed this repository with the aid of agentic coding tools (Claude and Codex). All content is the responsibility of Oliver Schulz, Design Computation, RWTH Aachen University.",
+  "creators": [
+    {
+      "name": "Schulz, Oliver",
+      "affiliation": "Design Computation, RWTH Aachen University",
+      "orcid": "0000-0002-4722-4621"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "bcfOWL",
+    "BIM Collaboration Format",
+    "BCF",
+    "Linked Data",
+    "SPARQL",
+    "SHACL",
+    "competency questions"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://w3id.org/bcfOWL",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Design-Computation-RWTH/bcf-shapes",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

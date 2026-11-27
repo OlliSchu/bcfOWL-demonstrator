@@ -1,0 +1,17 @@
+# CQ-BA2: Which Comments and Viewpoints belong to Topic Y?
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX ex:      <https://example.org/domhof/bcf#>
+
+CONSTRUCT {
+  ?resource ?property ?value .
+}
+WHERE {
+  VALUES ?topic { ex:topic-picture-1 }
+
+  VALUES ?resourceType { bcfOWL:Comment bcfOWL:Viewpoint }
+
+  ?resource a ?resourceType ;
+            bcfOWL:hasTopic ?topic ;
+            ?property ?value .
+}

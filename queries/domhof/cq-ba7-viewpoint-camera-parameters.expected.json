@@ -1,0 +1,10 @@
+[
+  {
+    "aspectRatio": "0.5625^^http://www.w3.org/2001/XMLSchema#double",
+    "fieldOfView": "106.8^^http://www.w3.org/2001/XMLSchema#double",
+    "observation": "https://example.org/domhof/bcf#capture-picture-1",
+    "projection": "perspective",
+    "sensor": "https://example.org/domhof/bcf#survey-camera",
+    "snapshot": "https://example.org/domhof/bcf#snapshot-picture-1"
+  }
+]

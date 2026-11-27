@@ -1,0 +1,26 @@
+# CQ-BA7: Which camera parameters does Viewpoint V define?
+
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+PREFIX sosa:   <http://www.w3.org/ns/sosa/>
+PREFIX ex:     <https://example.org/domhof/bcf#>
+
+SELECT ?projection ?observation ?sensor ?fieldOfView ?viewToWorldScale
+       ?aspectRatio ?snapshot
+WHERE {
+  VALUES ?viewpoint { ex:viewpoint-picture-1 }
+
+  {
+    ?viewpoint bcfOWL:hasPerspectiveCamera ?observation .
+    BIND("perspective" AS ?projection)
+  }
+  UNION
+  {
+    ?viewpoint bcfOWL:hasOrthogonalCamera ?observation .
+    BIND("orthogonal" AS ?projection)
+  }
+  OPTIONAL { ?observation bcfOWL:hasFieldOfView ?fieldOfView }
+  OPTIONAL { ?observation bcfOWL:hasViewToWorldScale ?viewToWorldScale }
+  OPTIONAL { ?observation bcfOWL:hasAspectRatio ?aspectRatio }
+  OPTIONAL { ?observation sosa:madeBySensor ?sensor }
+  OPTIONAL { ?viewpoint bcfOWL:hasSnapshot ?snapshot }
+}

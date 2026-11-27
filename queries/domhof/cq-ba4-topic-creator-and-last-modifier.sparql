@@ -1,0 +1,43 @@
+# CQ-BA4: Who created or last modified Topic Y, and when?
+#
+# The last modification is the newest activity after the creation of the
+# Topic. If nobody changed the Topic, the query returns no last modifier.
+# BCF-XML also has no ModifiedAuthor for such a Topic.
+#
+# Requires SPARQL 1.2 triple-term support.
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ex:      <https://example.org/domhof/bcf#>
+
+SELECT ?creator ?created ?lastModifier ?lastModified
+WHERE {
+  VALUES ?topic { ex:topic-picture-2 }
+
+  ?topic dcterms:creator ?creator ;
+         dcterms:created ?created .
+
+  OPTIONAL { ?topic bcfOWL:modifiedBy ?assertedLastModifier }
+
+  OPTIONAL {
+    {
+      SELECT ?topic ?derivedLastModifier ?lastModified
+      WHERE {
+        VALUES ?topic { ex:topic-picture-2 }
+        ?topic dcterms:created ?topicCreated .
+        ?assertion a prov:Entity ;
+                   rdf:reifies <<( ?topic ?mutableProperty ?value )>> ;
+                   prov:wasGeneratedBy ?activity .
+        ?activity prov:wasAssociatedWith ?derivedLastModifier ;
+                  prov:endedAtTime ?lastModified .
+        FILTER(?lastModified > ?topicCreated)
+      }
+      ORDER BY DESC(?lastModified)
+      LIMIT 1
+    }
+  }
+
+  BIND(COALESCE(?derivedLastModifier, ?assertedLastModifier) AS ?lastModifier)
+}

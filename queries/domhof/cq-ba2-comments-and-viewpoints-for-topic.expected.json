@@ -1,0 +1,20 @@
+[
+  "<https://example.org/domhof/bcf#comment-picture-1> <http://purl.org/dc/terms/created> \"2025-10-02T15:12:00+02:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .",
+  "<https://example.org/domhof/bcf#comment-picture-1> <http://purl.org/dc/terms/creator> <https://example.org/domhof/bcf#anna-keller> .",
+  "<https://example.org/domhof/bcf#comment-picture-1> <http://purl.org/dc/terms/identifier> \"4b69cb57-48da-4bbb-ab11-80e2538b7318\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+  "<https://example.org/domhof/bcf#comment-picture-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/bcfOWL#Comment> .",
+  "<https://example.org/domhof/bcf#comment-picture-1> <https://w3id.org/bcfOWL#hasCommentText> \"Please inspect the roof build-up above the photographed area and record moisture readings.\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+  "<https://example.org/domhof/bcf#comment-picture-1> <https://w3id.org/bcfOWL#hasProject> <https://example.org/domhof/bcf#project-domhof-6> .",
+  "<https://example.org/domhof/bcf#comment-picture-1> <https://w3id.org/bcfOWL#hasTopic> <https://example.org/domhof/bcf#topic-picture-1> .",
+  "<https://example.org/domhof/bcf#comment-picture-1> <https://w3id.org/bcfOWL#hasViewpoint> <https://example.org/domhof/bcf#viewpoint-picture-1> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <http://purl.org/dc/terms/identifier> \"6d2ff78d-13d1-46e1-a2df-fd48ee38243a\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/bcfOWL#Viewpoint> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#hasDefaultVisibility> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#hasPerspectiveCamera> <https://example.org/domhof/bcf#capture-picture-1> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#hasProject> <https://example.org/domhof/bcf#project-domhof-6> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#hasSnapshot> <https://example.org/domhof/bcf#snapshot-picture-1> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#hasTopic> <https://example.org/domhof/bcf#topic-picture-1> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#openingsVisible> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#spaceBoundariesVisible> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+  "<https://example.org/domhof/bcf#viewpoint-picture-1> <https://w3id.org/bcfOWL#spacesVisible> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+]

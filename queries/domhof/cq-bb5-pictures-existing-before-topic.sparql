@@ -1,0 +1,24 @@
+# CQ-BB5: Which pictures existed before Topic Y was created and were referenced afterwards?
+#
+# The capture time is the sosa:resultTime of the capture. Add
+# `VALUES ?topic { ... }` to restrict the result to one Topic.
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+
+SELECT DISTINCT ?topic ?topicCreated ?viewpoint ?picture ?pictureCreated
+WHERE {
+  ?topic a bcfOWL:Topic ;
+         dcterms:created ?topicCreated .
+
+  ?viewpoint a bcfOWL:Viewpoint ;
+             bcfOWL:hasTopic ?topic ;
+             bcfOWL:hasSnapshot ?picture .
+
+  ?capture sosa:hasResult ?picture ;
+           sosa:resultTime ?pictureCreated .
+
+  FILTER(?pictureCreated < ?topicCreated)
+}
+ORDER BY ?topicCreated ?topic

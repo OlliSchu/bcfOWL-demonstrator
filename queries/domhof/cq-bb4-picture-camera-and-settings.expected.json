@@ -1,0 +1,10 @@
+[
+  {
+    "aspectRatio": "0.5625^^http://www.w3.org/2001/XMLSchema#double",
+    "camera": "https://example.org/domhof/bcf#survey-camera",
+    "cameraLabel": "iPhone 13 Pro",
+    "capture": "https://example.org/domhof/bcf#capture-picture-1",
+    "fieldOfView": "106.8^^http://www.w3.org/2001/XMLSchema#double",
+    "resultTime": "2025-10-02T12:09:06+02:00^^http://www.w3.org/2001/XMLSchema#dateTime"
+  }
+]

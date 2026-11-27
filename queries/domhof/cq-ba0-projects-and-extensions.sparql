@@ -1,0 +1,58 @@
+# CQ-BA0: What Projects do we have in the graph, and what are their extensions?
+#
+# Returns a reusable Project and ExtensionSchema subgraph, with the extension
+# schemes, users, and controlled values of each ExtensionSchema.
+
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+PREFIX skos:   <http://www.w3.org/2004/02/skos/core#>
+
+CONSTRUCT {
+  ?resource ?property ?value .
+}
+WHERE {
+  ?project a bcfOWL:Project ;
+           bcfOWL:hasExtensionSchema ?extension .
+
+  {
+    ?project ?property ?value .
+    BIND(?project AS ?resource)
+  }
+  UNION
+  {
+    ?extension ?property ?value .
+    BIND(?extension AS ?resource)
+  }
+  UNION
+  {
+    VALUES ?schemeProperty {
+      bcfOWL:hasStatusScheme
+      bcfOWL:hasTypeScheme
+      bcfOWL:hasLabelScheme
+      bcfOWL:hasPriorityScheme
+      bcfOWL:hasStageScheme
+    }
+    ?extension ?schemeProperty ?scheme .
+    ?scheme ?property ?value .
+    BIND(?scheme AS ?resource)
+  }
+  UNION
+  {
+    VALUES ?schemeProperty {
+      bcfOWL:hasStatusScheme
+      bcfOWL:hasTypeScheme
+      bcfOWL:hasLabelScheme
+      bcfOWL:hasPriorityScheme
+      bcfOWL:hasStageScheme
+    }
+    ?extension ?schemeProperty ?scheme .
+    ?concept skos:inScheme ?scheme ;
+             ?property ?value .
+    BIND(?concept AS ?resource)
+  }
+  UNION
+  {
+    ?extension bcfOWL:hasUser ?user .
+    ?user ?property ?value .
+    BIND(?user AS ?resource)
+  }
+}

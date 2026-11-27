@@ -1,0 +1,36 @@
+# CQ-BA8: How did the status of Topic Y change over time, and who changed it when?
+#
+# Requires SPARQL 1.2 triple-term support.
+
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos:   <http://www.w3.org/2004/02/skos/core#>
+PREFIX ex:     <https://example.org/domhof/bcf#>
+
+SELECT ?status ?statusLabel ?generatedBy ?generatedAt
+       ?invalidatedBy ?invalidatedAt ?isCurrent
+WHERE {
+  VALUES ?topic { ex:topic-picture-2 }
+
+  ?assertion a prov:Entity ;
+      rdf:reifies <<( ?topic bcfOWL:hasTopicStatus ?status )>> ;
+      prov:wasGeneratedBy ?generationActivity .
+
+  ?generationActivity prov:wasAssociatedWith ?generatedBy ;
+                      prov:endedAtTime ?generatedAt .
+
+  OPTIONAL {
+    ?assertion prov:wasInvalidatedBy ?invalidationActivity .
+    ?invalidationActivity prov:wasAssociatedWith ?invalidatedBy ;
+                          prov:endedAtTime ?invalidatedAt .
+  }
+
+  OPTIONAL {
+    ?status skos:prefLabel ?statusLabel .
+    FILTER(LANG(?statusLabel) = "en")
+  }
+
+  BIND(EXISTS { ?topic bcfOWL:hasTopicStatus ?status } AS ?isCurrent)
+}
+ORDER BY ?generatedAt

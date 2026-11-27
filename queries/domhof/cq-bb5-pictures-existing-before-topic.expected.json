@@ -1,0 +1,30 @@
+[
+  {
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-1",
+    "pictureCreated": "2025-10-02T12:09:06+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "topic": "https://example.org/domhof/bcf#topic-picture-1",
+    "topicCreated": "2025-10-02T15:10:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "viewpoint": "https://example.org/domhof/bcf#viewpoint-picture-1"
+  },
+  {
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-2",
+    "pictureCreated": "2025-10-02T12:08:54+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "topic": "https://example.org/domhof/bcf#topic-picture-2",
+    "topicCreated": "2025-10-02T15:20:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "viewpoint": "https://example.org/domhof/bcf#viewpoint-picture-2"
+  },
+  {
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-4",
+    "pictureCreated": "2025-10-02T12:02:41+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "topic": "https://example.org/domhof/bcf#topic-picture-4",
+    "topicCreated": "2025-10-02T15:30:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "viewpoint": "https://example.org/domhof/bcf#viewpoint-picture-4"
+  },
+  {
+    "picture": "https://example.org/domhof/bcf#snapshot-picture-5",
+    "pictureCreated": "2025-10-02T11:58:26+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "topic": "https://example.org/domhof/bcf#topic-picture-5",
+    "topicCreated": "2025-10-02T15:40:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "viewpoint": "https://example.org/domhof/bcf#viewpoint-picture-5"
+  }
+]

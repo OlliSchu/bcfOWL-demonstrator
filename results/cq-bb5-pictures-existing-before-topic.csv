@@ -1,0 +1,5 @@
+topic,topicCreated,viewpoint,picture,pictureCreated
+ex:topic-picture-1,2025-10-02T15:10:00+02:00,ex:viewpoint-picture-1,ex:snapshot-picture-1,2025-10-02T12:09:06+02:00
+ex:topic-picture-2,2025-10-02T15:20:00+02:00,ex:viewpoint-picture-2,ex:snapshot-picture-2,2025-10-02T12:08:54+02:00
+ex:topic-picture-4,2025-10-02T15:30:00+02:00,ex:viewpoint-picture-4,ex:snapshot-picture-4,2025-10-02T12:02:41+02:00
+ex:topic-picture-5,2025-10-02T15:40:00+02:00,ex:viewpoint-picture-5,ex:snapshot-picture-5,2025-10-02T11:58:26+02:00

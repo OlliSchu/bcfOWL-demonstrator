@@ -1,0 +1,16 @@
+# CQ-BB1: Which pictures document damage D, independent of any BCF context?
+#
+# Add `VALUES ?damage { ... }` to restrict the result to one damage.
+# The graph pattern uses no bcfOWL terms.
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX dot:  <https://w3id.org/dot#>
+
+SELECT DISTINCT ?damage ?capture ?picture
+WHERE {
+  ?damage a dot:Damage .
+  ?capture a sosa:Observation ;
+           sosa:hasFeatureOfInterest ?damage ;
+           sosa:hasResult ?picture .
+}
+ORDER BY ?damage ?picture

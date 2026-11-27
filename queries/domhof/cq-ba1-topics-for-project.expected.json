@@ -1,0 +1,22 @@
+[
+  {
+    "identifier": "fe1652c8-f2cc-429d-8512-8e22cbaacbb2",
+    "title": "Check moisture staining in the attic@en",
+    "topic": "https://example.org/domhof/bcf#topic-picture-1"
+  },
+  {
+    "identifier": "f27817f3-1e11-42c8-a941-53c96ee78074",
+    "title": "Verify crack shown in the roof-level picture@en",
+    "topic": "https://example.org/domhof/bcf#topic-picture-2"
+  },
+  {
+    "identifier": "1326a1c7-9ea7-44f0-b1e0-807012e243df",
+    "title": "Assess damp area on the ground floor@en",
+    "topic": "https://example.org/domhof/bcf#topic-picture-4"
+  },
+  {
+    "identifier": "7c7df905-b178-4d65-a724-86a6f3ec5714",
+    "title": "Inspect exterior-envelope irregularity@en",
+    "topic": "https://example.org/domhof/bcf#topic-picture-5"
+  }
+]

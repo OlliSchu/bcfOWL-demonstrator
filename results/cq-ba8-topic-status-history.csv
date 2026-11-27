@@ -1,0 +1,3 @@
+status,statusLabel,generatedBy,generatedAt,invalidatedBy,invalidatedAt,isCurrent
+ex:status-open,Open,ex:anna-keller,2025-10-02T15:20:00+02:00,ex:markus-weber,2025-10-06T09:30:00+02:00,false
+ex:status-in-progress,In progress,ex:markus-weber,2025-10-06T09:30:00+02:00,,,true

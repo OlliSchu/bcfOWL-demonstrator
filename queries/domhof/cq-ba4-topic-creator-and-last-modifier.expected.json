@@ -1,0 +1,8 @@
+[
+  {
+    "created": "2025-10-02T15:20:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "creator": "https://example.org/domhof/bcf#anna-keller",
+    "lastModified": "2025-10-06T09:30:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "lastModifier": "https://example.org/domhof/bcf#markus-weber"
+  }
+]

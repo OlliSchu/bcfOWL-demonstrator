@@ -1,0 +1,18 @@
+[
+  {
+    "generatedAt": "2025-10-02T15:20:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "generatedBy": "https://example.org/domhof/bcf#anna-keller",
+    "invalidatedAt": "2025-10-06T09:30:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "invalidatedBy": "https://example.org/domhof/bcf#markus-weber",
+    "isCurrent": "false^^http://www.w3.org/2001/XMLSchema#boolean",
+    "status": "https://example.org/domhof/bcf#status-open",
+    "statusLabel": "Open@en"
+  },
+  {
+    "generatedAt": "2025-10-06T09:30:00+02:00^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "generatedBy": "https://example.org/domhof/bcf#markus-weber",
+    "isCurrent": "true^^http://www.w3.org/2001/XMLSchema#boolean",
+    "status": "https://example.org/domhof/bcf#status-in-progress",
+    "statusLabel": "In progress@en"
+  }
+]

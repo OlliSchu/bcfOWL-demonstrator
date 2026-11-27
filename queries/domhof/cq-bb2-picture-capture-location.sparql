@@ -1,0 +1,29 @@
+# CQ-BB2: Where in the building was picture F captured, relative to its spatial structure?
+#
+# The query returns the local pose: the matrix places the capture in its
+# immediate reference space. The absolute pose in the building is the product
+# of the matrices along the parent spaces. This dataset does not contain the
+# parent appearances. The graph pattern uses no bcfOWL terms.
+
+PREFIX sosa:   <http://www.w3.org/ns/sosa/>
+PREFIX spot:   <https://w3id.org/spot#>
+PREFIX gom:    <https://w3id.org/gom#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ex:     <https://example.org/domhof/bcf#>
+
+SELECT ?capture ?pose ?appearance ?referenceSpace ?referenceLabel
+       ?representedBuildingResource ?transformationMatrix
+WHERE {
+  VALUES ?picture { ex:snapshot-picture-4 }
+
+  ?capture a sosa:Observation ;
+           sosa:hasResult ?picture .
+  ?pose a spot:PointSpace ;
+        spot:represents ?capture ;
+        spot:hasAppearance ?appearance .
+  ?appearance spot:appearsIn ?referenceSpace ;
+              gom:hasTransformationMatrix ?transformationMatrix .
+
+  OPTIONAL { ?referenceSpace rdfs:label ?referenceLabel }
+  OPTIONAL { ?referenceSpace spot:represents ?representedBuildingResource }
+}

@@ -1,0 +1,26 @@
+# CQ-BB3: Which Topics concern damages at building element W?
+
+PREFIX bcfOWL:  <https://w3id.org/bcfOWL#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX dot:     <https://w3id.org/dot#>
+PREFIX damage:  <https://example.org/domhof/damage#>
+
+SELECT DISTINCT ?element ?damage ?topic ?topicTitle ?viewpoint ?picture
+WHERE {
+  VALUES ?element { damage:ground-floor-exterior-wall-01 }
+
+  ?damage a dot:Damage ;
+          dot:hasDamageElement ?element .
+
+  ?capture a sosa:Observation ;
+           sosa:hasFeatureOfInterest ?damage ;
+           sosa:hasResult ?picture .
+
+  ?viewpoint a bcfOWL:Viewpoint ;
+             bcfOWL:hasPerspectiveCamera|bcfOWL:hasOrthogonalCamera ?capture ;
+             bcfOWL:hasTopic ?topic .
+
+  ?topic dcterms:title ?topicTitle .
+}
+ORDER BY ?element ?topic

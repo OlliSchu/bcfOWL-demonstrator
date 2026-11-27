@@ -1,0 +1,27 @@
+# CQ-BA3: Which status, type, and priority does Topic Y have?
+#
+# The query returns the English labels. Change the language tag in the FILTER
+# to get the labels in another language.
+
+PREFIX bcfOWL: <https://w3id.org/bcfOWL#>
+PREFIX skos:   <http://www.w3.org/2004/02/skos/core#>
+PREFIX ex:     <https://example.org/domhof/bcf#>
+
+SELECT ?status ?statusLabel ?type ?typeLabel ?priority ?priorityLabel
+WHERE {
+  VALUES ?topic { ex:topic-picture-2 }
+
+  ?topic bcfOWL:hasTopicStatus ?status ;
+         bcfOWL:hasTopicType ?type ;
+         bcfOWL:hasPriority ?priority .
+
+  ?status skos:prefLabel ?statusLabel .
+  ?type skos:prefLabel ?typeLabel .
+  ?priority skos:prefLabel ?priorityLabel .
+
+  FILTER(
+    LANG(?statusLabel) = "en" &&
+    LANG(?typeLabel) = "en" &&
+    LANG(?priorityLabel) = "en"
+  )
+}
